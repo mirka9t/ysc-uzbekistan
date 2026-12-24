@@ -473,8 +473,7 @@
   .faq-q span.qt{font-size:1rem; font-weight:600; font-family:'Source Serif 4',serif;}
   .faq-q .plus{font-family:'JetBrains Mono',monospace; color:var(--blue); flex:none; transition:transform .2s ease;}
   .faq-item[data-open="true"] .plus{transform:rotate(45deg);}
-  .faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
-  .faq-item[data-open="true"] .faq-a{max-height:260px;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .28s cubic-bezier(.2,.7,.2,1);}
   .faq-a p{padding:0 2px 20px; color:var(--text-soft); font-size:.92rem; line-height:1.6; max-width:66ch;}
 
   /* Contact + footer */
@@ -541,12 +540,24 @@
     section{padding-block:44px;}
   }
 </style>
-<style>.coh{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}.coh div{background:var(--surface-strong);color:var(--on-strong);padding:18px;border-top:4px solid var(--accent-strong)}.coh b{display:block;font-size:2.4rem;line-height:1.1}.coh p{font:500 .8rem Inter,sans-serif;color:var(--on-strong-soft)}.facts{display:grid;gap:12px;max-width:68ch}.facts p{border-left:3px solid var(--blue);padding-left:14px}.al{background:var(--paper-raised);border:1px solid var(--line-strong);border-top:4px solid var(--blue);padding:18px}.al h3{font-size:1.05rem;margin-bottom:10px}.al ul{margin:0;padding-left:18px}.al small{color:var(--accent);font:600 .7rem Inter,sans-serif;text-transform:uppercase}details.lt{border:1px solid var(--line-strong);background:#fff;padding:18px 22px;margin-bottom:14px;max-width:80ch;overflow-wrap:anywhere}details.lt summary{cursor:pointer;font-weight:700}details.lt p{margin-top:12px}.hero-emb{width:120px;height:120px;margin-bottom:16px}</style><style>main>section:not(#how){display:none!important}</style></head>
+<style>.coh{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}.coh div{background:var(--surface-strong);color:var(--on-strong);padding:18px;border-top:4px solid var(--accent-strong)}.coh b{display:block;font-size:2.4rem;line-height:1.1}.coh p{font:500 .8rem Inter,sans-serif;color:var(--on-strong-soft)}.facts{display:grid;gap:12px;max-width:68ch}.facts p{border-left:3px solid var(--blue);padding-left:14px}.al{background:var(--paper-raised);border:1px solid var(--line-strong);border-top:4px solid var(--blue);padding:18px}.al h3{font-size:1.05rem;margin-bottom:10px}.al ul{margin:0;padding-left:18px}.al small{color:var(--accent);font:600 .7rem Inter,sans-serif;text-transform:uppercase}details.lt{border:1px solid var(--line-strong);background:#fff;padding:18px 22px;margin-bottom:14px;max-width:80ch;overflow-wrap:anywhere}details.lt summary{cursor:pointer;font-weight:700}details.lt p{margin-top:12px}.hero-emb{width:120px;height:120px;margin-bottom:16px}</style><style>main>section:not(#how){display:none!important}</style><style>
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 14px;background:var(--surface-strong);color:var(--on-strong);border:2px solid var(--accent);font:600 .8rem 'Inter',sans-serif;text-decoration:none;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0)}
+.doc-hint{margin:10px auto 0;max-width:32ch;color:var(--text-faint);text-align:center;font:500 .68rem/1.5 'Inter',sans-serif}
+.coh .cohort-stat{position:relative;min-height:122px;overflow:hidden;border:1px solid var(--surface-strong-line);border-top:4px solid var(--accent-strong);box-shadow:0 6px 20px rgba(10,12,8,.07);transition:transform .2s ease,box-shadow .2s ease}
+.coh .cohort-stat:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,12,8,.12)}
+.coh .cohort-stat::after{content:"";position:absolute;right:0;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
+.coh .cohort-stat:hover::after{transform:scaleX(1)}
+.coh .cohort-count{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+@media(prefers-reduced-motion:reduce){.skip-link,.coh .cohort-stat,.coh .cohort-stat::after{transition:none}.coh .cohort-stat:hover{transform:none}}
+</style>
+</head>
 <body>
 
 
+<a class="skip-link" href="#mainContent" data-i18n="a11y.skipToContent">Skip to main content</a>
 <header class="site">
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Page reading progress"></div>
   <div class="nav-shell">
   <div class="nav-row">
     <a class="brand" href="index.html">
@@ -568,19 +579,19 @@
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
     <div style="display:flex; align-items:center; gap:10px;">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
-        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="lang-switch" role="group" aria-label="Choose language">
+        <button type="button" data-lang="uz" aria-label="O‘zbekcha" title="O‘zbekcha" aria-pressed="true">UZ</button>
+        <button type="button" data-lang="ru" aria-label="Русский" title="Русский" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn-accent nav-cta" href="apply.html" target="_blank" rel="noopener" data-i18n="nav.applyBtn">Apply</a>
+      <a class="btn btn-accent nav-cta" href="apply.html" data-i18n="nav.applyBtn">Apply</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu"><span></span></button>
     </div>
   </div>
   </div>
 </header>
 
-<main>
+<main id="mainContent" tabindex="-1">
   <section class="hero" id="home">
     <div class="hero-inner">
       <div class="masthead reveal-in" style="animation-delay:.02s"><img class="emblem-img hero-emb" alt="">
@@ -601,7 +612,7 @@
         <p class="lede reveal-in" style="animation-delay:.14s" data-i18n="hero.subtitle">A student-led civic engagement initiative that gives young people practical experience in understanding, researching, and examining the work of government institutions.</p>
         <div class="hero-byline reveal-in" style="animation-delay:.18s" data-i18n="hero.byline">Reporting Fellows of YSC Uzbekistan — Tashkent</div>
         <div class="hero-ctas reveal-in" style="animation-delay:.22s">
-          <a class="btn btn-accent" href="apply.html" target="_blank" rel="noopener" data-i18n="hero.ctaApply">Apply to Join →</a>
+          <a class="btn btn-accent" href="apply.html" data-i18n="hero.ctaApply">Apply to Join →</a>
           <a class="btn btn-ghost" href="letters.html" data-i18n="hero.ctaLetters">Read Policy Letters →</a>
         </div>
         <a class="hero-start reveal-in" style="animation-delay:.3s" href="how.html"><span class="q">?</span><span data-i18n="hero.startHere">New to civic monitoring? Start here</span></a>
@@ -643,26 +654,27 @@
           </div>
         </div>
         <div class="exhibit-caption" data-i18n="hero.exhibitCaption">FIG. 1 — SPECIMEN POLICY LETTER</div>
+        <p class="doc-hint" data-i18n="hero.docHint">Click the letter to see other examples</p>
       </div>
       </div>
       <div class="stat-row reveal-in" style="animation-delay:.46s">
         <div class="stat">
-          <div class="n" data-count="3">0</div>
+          <div class="n" data-count="3" aria-hidden="true">3</div><span class="sr-only">3</span>
           <div class="l" data-i18n="hero.stat1">Months per term</div>
         </div>
         <div class="stat">
-          <div class="n" data-count="3">0</div>
+          <div class="n" data-count="3" aria-hidden="true">3</div><span class="sr-only">3</span>
           <div class="l" data-i18n="hero.stat2">Languages — UZ / RU / EN</div>
         </div>
         <div class="stat">
-          <div class="n" data-count="6" style="color:var(--accent);">0</div>
+          <div class="n" data-count="6" style="color:var(--accent);" aria-hidden="true">6</div><span class="sr-only">6</span>
           <div class="l" data-i18n="hero.stat3">Steps from assignment to publication</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="cohort"><div class="wrap"><div class="section-head"><h2  data-i18n="x.t">Kuz–qish kogortasi yakunlandi</h2><p  data-i18n="x.d">Oktyabr–dekabr 2026. Maqsadimiz: yoshlar davlat idoralari ishini ishonchli manbalar asosida o‘rganib, aniq takliflar bera olsin.</p></div><div class="coh"><div><b>170</b><p  data-i18n="x.n170">ariza</p></div><div><b>62</b><p  data-i18n="x.n62">qabul qilindi</p></div><div><b>57</b><p  data-i18n="x.n57">qatnashishga rozi bo‘ldi</p></div><div><b>10</b><p  data-i18n="x.n10">faolsizlik sabab chetlatildi</p></div><div><b>47</b><p  data-i18n="x.n47">bitiruvchi</p></div></div><div class="facts"><p  data-i18n="x.f1">11 ta vazirlik bo‘yicha jamoalar tuzildi. Har bir jamoa mavzuni birga muhokama qiladi va o‘z vazirligiga bitta umumiy xat yozadi.</p><p  data-i18n="x.f2">Jamoa lideri boshqalarga qaraganda biroz ko‘proq mas’uliyat oladi: guruh ochadi, xatlarni yuboradi, mayda tashkiliy ishlarni qiladi. Kelishmovchilik bo‘lsa, yakuniy qarorni lider qabul qiladi.</p></div></div></section>
+  <section id="cohort"><div class="wrap"><div class="section-head"><h2  data-i18n="x.t">Kuz–qish kogortasi yakunlandi</h2><p  data-i18n="x.d">Oktyabr–dekabr 2026. Maqsadimiz: yoshlar davlat idoralari ishini ishonchli manbalar asosida o‘rganib, aniq takliflar bera olsin.</p></div><div class="coh"><div class="cohort-stat"><b class="cohort-count" data-count="170" aria-hidden="true">170</b><span class="sr-only">170</span><p  data-i18n="x.n170">ariza</p></div><div class="cohort-stat"><b class="cohort-count" data-count="62" aria-hidden="true">62</b><span class="sr-only">62</span><p  data-i18n="x.n62">qabul qilindi</p></div><div class="cohort-stat"><b class="cohort-count" data-count="57" aria-hidden="true">57</b><span class="sr-only">57</span><p  data-i18n="x.n57">qatnashishga rozi bo‘ldi</p></div><div class="cohort-stat"><b class="cohort-count" data-count="10" aria-hidden="true">10</b><span class="sr-only">10</span><p  data-i18n="x.n10">faolsizlik sabab chetlatildi</p></div><div class="cohort-stat"><b class="cohort-count" data-count="47" aria-hidden="true">47</b><span class="sr-only">47</span><p  data-i18n="x.n47">bitiruvchi</p></div></div><div class="facts"><p  data-i18n="x.f1">11 ta vazirlik bo‘yicha jamoalar tuzildi. Har bir jamoa mavzuni birga muhokama qiladi va o‘z vazirligiga bitta umumiy xat yozadi.</p><p  data-i18n="x.f2">Jamoa lideri boshqalarga qaraganda biroz ko‘proq mas’uliyat oladi: guruh ochadi, xatlarni yuboradi, mayda tashkiliy ishlarni qiladi. Kelishmovchilik bo‘lsa, yakuniy qarorni lider qabul qiladi.</p></div><div class="cohort-tools"><button type="button" class="share-cohort" id="shareCohort" data-i18n="a11y.shareResults">Share cohort results</button><span class="share-status" id="shareCohortStatus" role="status" aria-live="polite"></span></div></div></section>
 <section id="about">
     <div class="wrap">
       <div class="section-head">
@@ -853,7 +865,7 @@
         <div style="border:1px solid var(--line-strong); border-radius:4px; padding:28px; background:var(--paper-raised);">
           <h3 style="font-family:'Source Serif 4',serif; font-size:1.15rem; margin-bottom:10px;" data-i18n="apply.who">Who can apply?</h3>
           <p style="color:var(--text-soft); font-size:.92rem; line-height:1.6;" data-i18n="apply.whoDesc">Students aged 15 and older with an interest in government policy, research, and civic engagement. No prior experience required — just roughly 3–4 hours a month and a genuine interest in the field connected to the ministry you choose.</p>
-          <a class="btn btn-accent" style="margin-top:20px;" href="apply.html" target="_blank" rel="noopener" data-i18n="apply.cta">Apply to Join →</a>
+          <a class="btn btn-accent" style="margin-top:20px;" href="apply.html" data-i18n="apply.cta">Apply to Join →</a>
         </div>
       </div>
     </div>
@@ -884,7 +896,7 @@
           </div>
           <div class="contact-row"><span class="k mono" data-i18n="contact.email">Email</span><a href="mailto:info.shadowcabinetuz@gmail.com">info.shadowcabinetuz@gmail.com</a></div>
           <div class="contact-row"><span class="k mono" data-i18n="contact.telegram">Telegram</span><a href="https://t.me/youthshadowcabinet_uz" target="_blank" rel="noopener">@youthshadowcabinet_uz</a></div>
-          <a class="btn btn-on-panel" style="justify-self:start; margin-top:6px;" href="apply.html" target="_blank" rel="noopener" data-i18n="contact.cta">Apply to Join →</a>
+          <a class="btn btn-on-panel" style="justify-self:start; margin-top:6px;" href="apply.html" data-i18n="contact.cta">Apply to Join →</a>
         </div>
       </div>
     </div>
@@ -921,6 +933,7 @@
   var TR = {
     en: {
       nav:{about:"About",mission:"Mission",how:"How It Works",ministries:"Ministries",letters:"Policy Letters",team:"Team",apply:"Apply",faq:"FAQ",contact:"Contact",applyBtn:"Apply to Join"},
+      a11y:{skipToContent:"Skip to main content",mainNav:"Main navigation",languageSwitch:"Choose language",menuOpen:"Open navigation",menuClose:"Close navigation",readingProgress:"Page reading progress",shareResults:"Share cohort results",linkCopied:"Link copied.",copyPrompt:"Copy this link:"},
       hero:{tag1:"Student-Led",tag2:"Evidence-Based",tag3:"Non-Partisan",
         titleLine1:"Youth Shadow Cabinet", titleAccent:"Uzbekistan",
         subtitle:"A student-led civic engagement initiative that gives young people practical experience in understanding, researching, and examining the work of government institutions.",
@@ -1007,6 +1020,7 @@
 
     ru: {
       nav:{about:"О проекте",mission:"Миссия",how:"Как это работает",ministries:"Министерства",letters:"Политические письма",team:"Команда",apply:"Подать заявку",faq:"Вопросы",contact:"Контакты",applyBtn:"Подать заявку"},
+      a11y:{skipToContent:"Перейти к основному содержимому",mainNav:"Основная навигация",languageSwitch:"Выбрать язык",menuOpen:"Открыть навигацию",menuClose:"Закрыть навигацию",readingProgress:"Прогресс чтения страницы",shareResults:"Поделиться результатами когорты",linkCopied:"Ссылка скопирована.",copyPrompt:"Скопируйте эту ссылку:"},
       hero:{tag1:"Студенческая инициатива",tag2:"На основе фактов",tag3:"Внепартийная",
         titleLine1:"Youth Shadow Cabinet", titleAccent:"Uzbekistan",
         subtitle:"Студенческая гражданская инициатива, которая даёт молодым людям практический опыт изучения и анализа работы государственных органов.",
@@ -1093,6 +1107,7 @@
 
     uz: {
       nav:{about:"Loyiha haqida",mission:"Missiya",how:"Qanday ishlaydi",ministries:"Vazirliklar",letters:"Siyosat xatlari",team:"Jamoa",apply:"Ariza topshirish",faq:"Savol-javob",contact:"Aloqa",applyBtn:"Ariza topshirish"},
+      a11y:{skipToContent:"Asosiy mazmunga o‘tish",mainNav:"Asosiy navigatsiya",languageSwitch:"Tilni tanlash",menuOpen:"Navigatsiyani ochish",menuClose:"Navigatsiyani yopish",readingProgress:"Sahifani o‘qish jarayoni",shareResults:"Kogorta natijalarini ulashish",linkCopied:"Havola nusxalandi.",copyPrompt:"Ushbu havoladan nusxa oling:"},
       hero:{tag1:"Talabalar tashabbusi",tag2:"Dalillarga asoslangan",tag3:"Partiyaviy emas",
         titleLine1:"Youth Shadow Cabinet", titleAccent:"Uzbekistan",
         subtitle:"Yoshlarga davlat idoralarining ishini o'rganish, tadqiq qilish va tahlil qilish bo'yicha amaliy tajriba beruvchi talabalar tashabbusi.",
@@ -1204,6 +1219,14 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
     document.querySelectorAll('.lang-switch button').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
+    var primaryNav = document.getElementById('primaryNav');
+    if (primaryNav) primaryNav.setAttribute('aria-label', t(lang, 'a11y.mainNav'));
+    var languageSwitch = document.querySelector('.lang-switch');
+    if (languageSwitch) languageSwitch.setAttribute('aria-label', t(lang, 'a11y.languageSwitch'));
+    var menuControl = document.getElementById('menuToggle');
+    if (menuControl) menuControl.setAttribute('aria-label', t(lang, menuControl.getAttribute('aria-expanded') === 'true' ? 'a11y.menuClose' : 'a11y.menuOpen'));
+    var progressControl = document.getElementById('scrollProgress');
+    if (progressControl) progressControl.setAttribute('aria-label', t(lang, 'a11y.readingProgress'));
     try{ localStorage.setItem('ysc_lang', lang); }catch(e){}
   }
 
@@ -1351,13 +1374,14 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
       el.className = 'faq-item';
       el.setAttribute('data-open','false');
       el.innerHTML =
-        '<button class="faq-q" aria-expanded="false"><span class="qt">'+it.q+'</span><span class="plus mono">+</span></button>'+
+        '<button type="button" class="faq-q" aria-expanded="false"><span class="qt">'+it.q+'</span><span class="plus mono" aria-hidden="true">+</span></button>'+
         '<div class="faq-a"><p>'+it.a+'</p></div>';
       host.appendChild(el);
       el.querySelector('.faq-q').addEventListener('click', function(){
         var open = el.getAttribute('data-open') === 'true';
         el.setAttribute('data-open', open ? 'false':'true');
         el.querySelector('.faq-q').setAttribute('aria-expanded', open ? 'false':'true');
+        el.querySelector('.faq-a').style.maxHeight = open ? '0px' : el.querySelector('.faq-a').scrollHeight + 'px';
       });
     });
   }
@@ -1385,9 +1409,18 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
     syncHeaderHeight();
     var open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open ? 'true':'false');
+    menuBtn.setAttribute('aria-label', t(document.documentElement.lang || 'uz', open ? 'a11y.menuClose' : 'a11y.menuOpen'));
+  });
+  document.addEventListener('keydown', function(event){
+    if (event.key === 'Escape' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.setAttribute('aria-label', t(document.documentElement.lang || 'uz', 'a11y.menuOpen'));
+      menuBtn.focus();
+    }
   });
   nav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+    a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.setAttribute('aria-label', t(document.documentElement.lang || 'uz', 'a11y.menuOpen')); });
   });
 
   var termTabs = document.querySelectorAll('.term-tabs button');
@@ -1399,11 +1432,45 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
   });
 
   var startLang = 'uz';
-  try{
-    var saved = localStorage.getItem('ysc_lang');
-    if (saved && TR[saved]) startLang = saved;
-  }catch(e){}
+  var requestedLang = '';
+  try{ requestedLang = new URLSearchParams(window.location.search).get('lang') || ''; }catch(e){}
+  if (requestedLang && TR[requestedLang]) startLang = requestedLang;
+  else {
+    try{
+      var saved = localStorage.getItem('ysc_lang');
+      if (saved && TR[saved]) startLang = saved;
+    }catch(e){}
+  }
   applyI18n(startLang);
+
+  (function shareCohortResults(){
+    var button = document.getElementById('shareCohort');
+    var status = document.getElementById('shareCohortStatus');
+    if (!button || !status) return;
+    button.addEventListener('click', function(){
+      var lang = document.documentElement.lang || 'uz';
+      var shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('lang', lang);
+      shareUrl.hash = 'cohort';
+      var url = shareUrl.toString();
+      function copyFallback(){
+        if (navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(url).then(function(){
+            status.textContent = t(lang,'a11y.linkCopied');
+          }).catch(function(){ window.prompt(t(lang,'a11y.copyPrompt'), url); });
+        } else {
+          window.prompt(t(lang,'a11y.copyPrompt'), url);
+        }
+      }
+      if (navigator.share){
+        navigator.share({title:t(lang,'a11y.shareResults'), url:url}).catch(function(error){
+          if (!error || error.name !== 'AbortError') copyFallback();
+        });
+        return;
+      }
+      copyFallback();
+    });
+  })();
 
   (function countUpStats(){
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1413,6 +1480,7 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
       nodes.forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
       return;
     }
+    nodes.forEach(function(el){ el.textContent = '0'; });
     var started = false;
     function run(){
       if (started) return;
@@ -1433,10 +1501,46 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
     setTimeout(run, 640);
   })();
 
+  (function countCohortStats(){
+    var nodes = document.querySelectorAll('.cohort-count[data-count]');
+    if (!nodes.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showFinal(el){ el.textContent = el.getAttribute('data-count'); }
+    if (reduce || !('IntersectionObserver' in window)){
+      nodes.forEach(showFinal);
+      return;
+    }
+    nodes.forEach(function(el){ el.textContent = '0'; });
+    var numberLocale = document.documentElement.lang === 'ru' ? 'ru-RU' : (document.documentElement.lang === 'uz' ? 'uz-UZ' : 'en-US');
+    var formatter;
+    try{ formatter = new Intl.NumberFormat(numberLocale, {maximumFractionDigits:0}); }
+    catch(e){ formatter = {format:function(value){ return String(value); }}; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el);
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        var startTime = null;
+        var duration = 920;
+        function tick(now){
+          if (startTime === null) startTime = now;
+          var progress = Math.min(1, (now - startTime) / duration);
+          var eased = 1 - Math.pow(1 - progress, 4);
+          el.textContent = formatter.format(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(tick);
+          else showFinal(el);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, {threshold:.55, rootMargin:'0px 0px -4% 0px'});
+    nodes.forEach(function(el){ observer.observe(el); });
+  })();
+
   (function scrollReveal(){
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
-    var targets = document.querySelectorAll('.section-head, .mission-statement, .about-side');
+    var targets = document.querySelectorAll('.section-head, .mission-statement, .about-side, .facts');
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting){
@@ -1451,7 +1555,7 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
     });
 
     // Staggered reveal for card grids
-    var groupSelectors = ['.values-grid', '.ministry-grid', '.team-grid', '.stepper'];
+    var groupSelectors = ['.values-grid', '.ministry-grid', '.team-grid', '.stepper', '.coh'];
     groupSelectors.forEach(function(sel){
       var grid = document.querySelector(sel);
       if (!grid) return;
@@ -1484,6 +1588,7 @@ TR.uz.x={"t": "Kuz–qish kogortasi yakunlandi", "d": "Oktyabr–dekabr 2026. Ma
       var height = scrollHeight - clientHeight;
       var pct = height > 0 ? Math.min(100, Math.max(0, (scrollTop / height) * 100)) : 0;
       bar.style.width = pct + '%';
+      bar.setAttribute('aria-valuenow', String(Math.round(pct)));
     }
     document.addEventListener('scroll', update, {passive:true});
     window.addEventListener('scroll', update, {passive:true});

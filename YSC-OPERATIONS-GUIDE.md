@@ -19,6 +19,12 @@ The application is embedded from `https://tally.so/r/Qo0jAA`. Tally stores respo
 
 Applications may include information from minors. Review Tally's current privacy terms and data-retention settings before collecting real applications, and do not request passwords, government ID numbers, home addresses or family financial information.
 
+## Application languages
+
+The full-page embed leaves language selection to Tally. Set English as the default language, then open the form's `Settings` → `Translations` and add Russian and Uzbek. Tally multilingual forms require Tally Pro. Keep the embed URL free of an `_lang` parameter so Tally can detect a respondent's browser language and show its language picker.
+
+Review all three versions in Tally Preview before opening applications. Check every question, description, answer option, validation message, confirmation screen and respondent email. Export each translation CSV, have a fluent reviewer check the wording, and import any corrections before publishing. Keep the three versions aligned whenever the application changes.
+
 ## Cohort options
 
 The application currently offers: Next available cohort, Following cohort, and Flexible. Each is described as a three-month cohort. Once dates are approved, update the labels and intake notice in `apply.html`; do not display unconfirmed dates as official.

@@ -2,24 +2,220 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Apply to a three-month Youth Shadow Cabinet Uzbekistan cohort.">
-  <title>Youth Shadow Cabinet Uzbekistan — Three-Month Cohort Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Apply to a Youth Shadow Cabinet Uzbekistan cohort. Applications are open year-round.">
+  <title>Youth Shadow Cabinet Uzbekistan — Cohort Application</title>
   <link rel="icon" href="assets/ysc-mark.webp" type="image/webp">
-  <script async src="https://tally.so/widgets/embed.js"></script>
   <style>
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-    iframe { position: fixed; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
-    .fallback { margin: 1rem; font: 16px/1.5 system-ui, sans-serif; }
+    :root{--navy:#0f2159;--navy-soft:#173371;--ink:#182039;--muted:#6f7892;--line:#d8deec;--paper:#f6f8fc;--white:#fff;--red:#f36c61;--green:#80bb92;--sans:Inter,Arial,sans-serif;--mono:"JetBrains Mono",monospace}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden}
+    body{background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+    button,a{outline-offset:3px}
+    button:focus-visible,a:focus-visible{outline:2px solid #86a5ff}
+    .application-shell{display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;height:100%;min-height:0;background:var(--paper)}
+    .cohort-chooser,.closed-view,.setup-view{height:100%;min-height:0;overflow:auto;padding:clamp(22px,5vw,60px) clamp(16px,5vw,64px)}
+    .chooser-inner,.state-inner{width:min(900px,100%);margin:0 auto}
+    .page-eyebrow{margin:0 0 13px;color:var(--navy-soft);font:600 .65rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
+    .chooser-title,.state-title{margin:0;color:var(--navy);font:600 clamp(2rem,5vw,3.3rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+    .chooser-intro,.state-copy{max-width:62ch;margin:14px 0 26px;color:var(--muted);font:400 .9rem/1.7 var(--sans)}
+    .application-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .application-option{padding:20px;border:1px solid var(--line);border-top:4px solid var(--navy);background:#fff;box-shadow:0 8px 22px rgba(15,33,89,.06)}
+    .application-option.closed{border-top-color:#9aa1b2}
+    .application-option-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .application-option h2{margin:14px 0 5px;color:var(--navy);font:600 1.35rem/1.16 Georgia,"Times New Roman",serif}
+    .application-option p{min-height:42px;margin:0;color:var(--muted);font:400 .78rem/1.55 var(--sans)}
+    .application-deadline{display:grid;gap:4px;margin:15px 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.68rem}
+    .application-deadline strong{color:var(--ink);font-weight:600}
+    .option-state{padding:4px 7px;border:1px solid #c9dfcf;background:#e8f1e9;color:#285e3f;font:600 .58rem var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+    .application-option.closed .option-state{border-color:#d6d9e1;background:#eef0f4;color:#5b6274}
+    .option-link,.back-link{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 12px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:600 .7rem var(--sans);text-decoration:none;transition:background .16s,color .16s}
+    .option-link:hover,.back-link:hover{background:transparent;color:var(--navy)}
+    .option-link[aria-disabled="true"]{border-color:#d2d6df;background:#e8eaf0;color:#646b7c;cursor:not-allowed;pointer-events:none}
+    .application-view{display:flex;flex-direction:column;height:100%;min-height:0}
+    .selected-intake{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none;padding:8px clamp(12px,2vw,24px);border-bottom:1px solid var(--line);background:#fff}
+    .selected-copy{display:grid;gap:1px;min-width:0}
+    .selected-copy strong{color:var(--navy);font:600 .76rem var(--sans)}
+    .selected-copy span{color:var(--muted);font:500 .64rem var(--sans)}
+    .selected-intake .back-link{min-height:32px;background:#fff;color:var(--navy);white-space:nowrap}
+    .form-stage{position:relative;flex:1 1 auto;min-width:0;min-height:0;background:var(--white)}
+    .form-stage iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:transparent}
+    .application-shell:fullscreen{width:100vw;height:100vh;height:100dvh;background:var(--paper)}
+    .application-shell:fullscreen .form-stage{min-height:0}
+    .state-panel{padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-left:4px solid var(--navy);background:#fff}
+    .state-links{display:flex;gap:10px;flex-wrap:wrap}
+    .application-bar{position:relative;z-index:2;display:flex;align-items:center;gap:20px;min-height:66px;padding:8px clamp(14px,3vw,36px);background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 5px 20px rgba(9,20,54,.12)}
+    .app-brand{position:relative;display:flex;align-items:center;gap:11px;flex:0 0 auto;color:inherit;text-decoration:none}
+    .app-mark{position:relative;width:39px;height:39px;flex:none;overflow:visible}
+    .app-mark img{display:block;width:100%;height:100%;object-fit:contain}
+    .app-mark::after{position:absolute;top:1px;left:18%;width:64%;height:5px;border-radius:7px 7px 3px 3px;background:rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(5,12,32,.22);content:"";transform:rotate(-5deg);pointer-events:none}
+    .app-brand-copy{display:grid;line-height:1.18}
+    .app-brand-copy strong{font:600 .93rem Georgia,"Times New Roman",serif;white-space:nowrap}
+    .app-brand-copy small{margin-top:4px;color:#b7c2e2;font:500 .58rem var(--mono);letter-spacing:.14em}
+    .intake-note{display:grid;gap:1px;min-width:0;padding-left:17px;border-left:1px solid rgba(255,255,255,.24)}
+    .intake-note strong{font-size:.74rem;font-weight:600;letter-spacing:.01em}
+    .intake-note span{color:#c7d0e9;font-size:.68rem}
+    .bar-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+    .lang-switch{display:flex;align-items:center;border:1px solid rgba(255,255,255,.3);border-radius:3px;overflow:hidden}
+    .lang-switch button{min-width:34px;height:34px;padding:0 6px;border:0;border-right:1px solid rgba(255,255,255,.2);background:transparent;color:#d7def0;font:600 .59rem var(--mono);cursor:pointer}
+    .lang-switch button:last-child{border-right:0}
+    .lang-switch button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+    .fullscreen-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.34);border-radius:3px;background:transparent;color:#fff;font:600 .68rem var(--sans);cursor:pointer;transition:background .18s,border-color .18s}
+    .fullscreen-button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.65)}
+    .fullscreen-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+    .form-stage{position:relative;min-width:0;min-height:0;background:var(--white)}
+    .form-stage iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:transparent}
+    .application-shell:fullscreen{width:100vw;height:100vh;height:100dvh;background:var(--paper)}
+    .application-shell:fullscreen .form-stage{min-height:0}
+    .fullscreen-button[hidden],#cohortChooser[hidden],#applicationView[hidden],#closedView[hidden],#setupView[hidden]{display:none}
+    .fallback{position:absolute;inset:20px;z-index:3;align-self:start;padding:18px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+    .submission-toast{position:fixed;bottom:20px;left:50%;z-index:10;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);padding:12px 17px;border:1px solid #cbdccd;border-left:3px solid var(--green);background:#fff;color:#244c31;box-shadow:0 10px 30px rgba(9,20,54,.16);font:600 .78rem var(--sans);opacity:0;transform:translate(-50%,8px);transition:opacity .2s,transform .2s;pointer-events:none}
+    .submission-toast[hidden]{display:none}
+    .submission-toast.visible{opacity:1;transform:translate(-50%,0)}
+    .submission-toast svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+    #submitConfetti{position:fixed;inset:0;z-index:20;width:100%;height:100%;pointer-events:none}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:700px){.application-bar{gap:11px;min-height:70px;padding:7px 10px}.app-brand{gap:7px}.app-mark{width:33px;height:33px}.app-brand-copy strong{font-size:.76rem}.app-brand-copy small{font-size:.53rem;letter-spacing:.1em}.intake-note{padding-left:10px}.intake-note strong{font-size:.64rem}.intake-note span{font-size:.6rem}.bar-actions{gap:6px}.lang-switch button{min-width:28px;height:31px;padding-inline:4px}.fullscreen-button{width:35px;min-width:35px;padding:0}.fullscreen-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.application-options{grid-template-columns:1fr}.application-option p{min-height:0}}
+    @media(max-width:430px){.application-bar{flex-wrap:wrap;row-gap:5px}.app-brand{flex:1 1 145px}.bar-actions{margin-left:0}.intake-note{order:3;width:100%;padding:0 0 2px 40px;border:0}.intake-note strong{font-size:.62rem}.intake-note span{font-size:.58rem}.app-brand-copy strong{font-size:.72rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <iframe
-    data-tally-src="https://tally.so/r/Qo0jAA?transparentBackground=1"
-    width="100%"
-    height="100%"
-    title="Youth Shadow Cabinet Uzbekistan — Three-Month Cohort Application">
-  </iframe>
-  <noscript class="fallback">JavaScript is required to load the application form. <a href="https://tally.so/r/Qo0jAA">Open the form on Tally.</a></noscript>
+  <main class="application-shell" id="applicationShell">
+    <header class="application-bar">
+      <a class="app-brand" href="index.html" aria-label="Youth Shadow Cabinet Uzbekistan home" data-app-aria="brandHome">
+        <span class="app-mark"><img src="assets/ysc-mark.webp" alt=""></span>
+        <span class="app-brand-copy"><strong data-app-i18n="brand">Youth Shadow Cabinet</strong><small data-app-i18n="country">UZBEKISTAN</small></span>
+      </a>
+      <div class="intake-note">
+        <strong data-app-i18n="open">Applications are open year-round</strong>
+        <span data-app-i18n="intake">Current intake: January–February cohort</span>
+      </div>
+      <div class="bar-actions">
+        <div class="lang-switch" role="group" aria-label="Choose language" data-app-aria="languageSwitch">
+          <button type="button" data-lang="uz" aria-label="O‘zbekcha" title="O‘zbekcha" aria-pressed="false">UZ</button>
+          <button type="button" data-lang="ru" aria-label="Русский" title="Русский" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+        </div>
+        <button class="fullscreen-button" id="fullscreenButton" type="button" aria-label="Open full screen" title="Open full screen" aria-expanded="false">
+          <svg class="enter-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M3 13v4h4M17 13v4h-4"/></svg>
+          <svg class="exit-icon" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M7 3v4H3M13 3v4h4M3 13h4v4M17 13h-4v4"/></svg>
+          <span class="fullscreen-label" data-app-i18n="fullscreenEnter">Full screen</span>
+        </button>
+      </div>
+    </header>
+    <section class="cohort-chooser" id="cohortChooser">
+      <div class="chooser-inner">
+        <p class="page-eyebrow" data-app-i18n="admissions">Cohort applications</p>
+        <h1 class="chooser-title" data-app-i18n="chooseTitle">Choose a cohort</h1>
+        <p class="chooser-intro" data-app-i18n="chooseIntro">Applications are open year-round. Select the cohort you want to apply for and submit your application before its deadline.</p>
+        <div class="application-options">
+          <article class="application-option" data-app-cohort="late-winter">
+            <div class="application-option-top"><span class="page-eyebrow" data-app-i18n="lateWinterLabel">Late Winter cohort</span><span class="option-state" data-cohort-state="late-winter">Open</span></div>
+            <h2 data-app-i18n="lateWinterTitle">Late Winter · January–February</h2>
+            <p data-app-i18n="lateWinterCopy">Apply to the January–February cohort.</p>
+            <div class="application-deadline"><span data-app-i18n="deadlineLabel">Application deadline</span><strong data-app-i18n="lateWinterDeadline">7 January 2027 · 23:59 Samarkand time</strong></div>
+            <a class="option-link" data-cohort-link="late-winter" href="apply.html?cohort=late-winter" data-app-i18n="lateWinterButton">Apply for Late Winter →</a>
+          </article>
+          <article class="application-option" data-app-cohort="spring">
+            <div class="application-option-top"><span class="page-eyebrow" data-app-i18n="springLabel">Spring cohort</span><span class="option-state" data-cohort-state="spring">Open</span></div>
+            <h2 data-app-i18n="springTitle">Spring cohort</h2>
+            <p data-app-i18n="springCopy">Apply for the upcoming Spring cohort.</p>
+            <div class="application-deadline"><span data-app-i18n="deadlineLabel">Application deadline</span><strong data-app-i18n="springDeadline">10 February 2027 · 23:59 Samarkand time</strong></div>
+            <a class="option-link" data-cohort-link="spring" href="apply.html?cohort=spring" data-app-i18n="springButton">Apply for Spring →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="application-view" id="applicationView" hidden>
+      <div class="selected-intake"><div class="selected-copy"><strong id="selectedCohortTitle"></strong><span id="selectedCohortDeadline"></span></div><a class="back-link" href="apply.html" data-app-i18n="allCohorts">All cohort applications</a></div>
+      <div class="form-stage" aria-label="Cohort application form" data-app-aria="formLabel">
+        <iframe id="tallyForm" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0" title="Youth Shadow Cabinet Uzbekistan — cohort application"></iframe>
+        <noscript class="fallback"><span data-app-i18n="noScript">JavaScript is required to load the application form.</span> <a href="https://tally.so/r/Qo0jAA" data-app-i18n="openOnTally">Open the form on Tally.</a></noscript>
+      </div>
+    </section>
+    <section class="closed-view" id="closedView" hidden>
+      <div class="state-inner"><div class="state-panel"><p class="page-eyebrow" data-app-i18n="admissions">Cohort applications</p><h1 class="state-title" data-app-i18n="closedTitle">Applications are closed</h1><p class="state-copy" id="closedCopy"></p><div class="state-links"><a class="option-link" id="otherCohortLink" href="apply.html" hidden></a><a class="back-link" href="apply.html" data-app-i18n="allCohorts">All cohort applications</a></div></div></div>
+    </section>
+    <section class="setup-view" id="setupView" hidden>
+      <div class="state-inner"><div class="state-panel"><p class="page-eyebrow" data-app-i18n="admissions">Cohort applications</p><h1 class="state-title" data-app-i18n="setupTitle">The Spring application form is being prepared</h1><p class="state-copy" data-app-i18n="setupCopy">The Spring cohort application is open, and its form link will be available soon.</p><div class="state-links"><a class="back-link" href="apply.html" data-app-i18n="allCohorts">All cohort applications</a></div></div></div>
+    </section>
+    <div class="submission-toast" id="submissionToast" role="status" aria-live="polite" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg><span data-app-i18n="submitted">Application submitted.</span>
+    </div>
+    <div id="appLive" class="sr-only" aria-live="polite"></div>
+    <canvas id="submitConfetti" aria-hidden="true"></canvas>
+  </main>
+  <script>
+    const APP_TEXT={
+      en:{brand:"Youth Shadow Cabinet",country:"UZBEKISTAN",open:"Applications are open year-round",intake:"Current intake windows: Late Winter and Spring cohorts",admissions:"Cohort applications",chooseTitle:"Choose a cohort",chooseIntro:"Applications are open year-round. Select the cohort you want to apply for and submit your application before its deadline.",lateWinterLabel:"Late Winter cohort",lateWinterTitle:"Late Winter · January–February",lateWinterCopy:"Apply to the January–February cohort.",deadlineLabel:"Application deadline",lateWinterDeadline:"7 January 2027 · 23:59 Samarkand time",lateWinterButton:"Apply for Late Winter →",springLabel:"Spring cohort",springTitle:"Spring cohort",springCopy:"Apply for the upcoming Spring cohort.",springDeadline:"10 February 2027 · 23:59 Samarkand time",springButton:"Apply for Spring →",statusOpen:"Open",statusClosed:"Closed",selectedLateWinter:"Late Winter · January–February",selectedSpring:"Spring cohort",selectedLateWinterDeadline:"Deadline: 7 January 2027 · 23:59 Samarkand time",selectedSpringDeadline:"Deadline: 10 February 2027 · 23:59 Samarkand time",closedTitle:"Applications are closed",closedLateWinter:"The deadline for the Late Winter cohort was 7 January 2027.",closedSpring:"The deadline for the Spring cohort was 10 February 2027.",springStillOpen:"The Spring cohort is still accepting applications through 10 February 2027.",lateWinterStillOpen:"The Late Winter cohort is still accepting applications through 7 January 2027.",allCohorts:"All cohort applications",applyOtherSpring:"Apply for Spring →",applyOtherLateWinter:"Apply for Late Winter →",setupTitle:"The Spring application form is being prepared",setupCopy:"The Spring cohort application is open, and its form link will be available soon.",fullscreenEnter:"Full screen",fullscreenExit:"Exit full screen",fullscreenUnavailable:"Full screen is unavailable in this browser.",submitted:"Application submitted.",noScript:"JavaScript is required to load the application form.",openOnTally:"Open the form on Tally.",languageSwitch:"Choose language",brandHome:"Youth Shadow Cabinet Uzbekistan home",formLabel:"Cohort application form",title:"Cohort Application | Youth Shadow Cabinet Uzbekistan",description:"Apply to a Youth Shadow Cabinet Uzbekistan cohort. Applications are open year-round."},
+      ru:{brand:"Молодёжный теневой кабинет",country:"УЗБЕКИСТАН",open:"Приём заявок открыт круглый год",intake:"Сейчас открыт набор в зимнюю и весеннюю когорты",admissions:"Набор в когорты",chooseTitle:"Выберите когорту",chooseIntro:"Приём заявок открыт круглый год. Выберите когорту и отправьте заявку до указанного срока.",lateWinterLabel:"Позднезимняя когорта",lateWinterTitle:"Конец зимы · январь–февраль",lateWinterCopy:"Подайте заявку в когорту на январь–февраль.",deadlineLabel:"Срок подачи заявки",lateWinterDeadline:"7 января 2027 года · до 23:59 по времени Самарканда",lateWinterButton:"Подать заявку в когорту конца зимы →",springLabel:"Весенняя когорта",springTitle:"Весенняя когорта",springCopy:"Подайте заявку в предстоящую весеннюю когорту.",springDeadline:"10 февраля 2027 года · до 23:59 по времени Самарканда",springButton:"Подать заявку в весеннюю когорту →",statusOpen:"Приём открыт",statusClosed:"Приём закрыт",selectedLateWinter:"Конец зимы · январь–февраль",selectedSpring:"Весенняя когорта",selectedLateWinterDeadline:"Срок: 7 января 2027 года · до 23:59 по времени Самарканда",selectedSpringDeadline:"Срок: 10 февраля 2027 года · до 23:59 по времени Самарканда",closedTitle:"Приём заявок завершён",closedLateWinter:"Срок подачи заявки в когорту конца зимы завершился 7 января 2027 года.",closedSpring:"Срок подачи заявки в весеннюю когорту завершился 10 февраля 2027 года.",springStillOpen:"Приём заявок в весеннюю когорту продолжается до 10 февраля 2027 года.",lateWinterStillOpen:"Приём заявок в когорту конца зимы продолжается до 7 января 2027 года.",allCohorts:"Все заявки в когорты",applyOtherSpring:"Подать заявку в весеннюю когорту →",applyOtherLateWinter:"Подать заявку в когорту конца зимы →",setupTitle:"Форма заявки в весеннюю когорту готовится",setupCopy:"Приём в весеннюю когорту открыт. Ссылка на форму скоро появится.",fullscreenEnter:"На весь экран",fullscreenExit:"Выйти из полноэкранного режима",fullscreenUnavailable:"Полноэкранный режим недоступен в этом браузере.",submitted:"Заявка отправлена.",noScript:"Для загрузки формы необходимо включить JavaScript.",openOnTally:"Открыть форму на Tally.",languageSwitch:"Выбрать язык",brandHome:"Молодёжный теневой кабинет Узбекистана — главная страница",formLabel:"Форма заявки в когорту",title:"Заявка в когорту | Молодёжный теневой кабинет Узбекистана",description:"Подайте заявку в когорту Молодёжного теневого кабинета Узбекистана. Приём заявок открыт круглый год."},
+      uz:{brand:"O‘zbekiston Yoshlar soya kabineti",country:"O‘ZBEKISTON",open:"Arizalar yil davomida qabul qilinadi",intake:"Joriy qabul: qish oxiri va bahor kogortalari",admissions:"Kogortalarga qabul",chooseTitle:"Kogortani tanlang",chooseIntro:"Arizalar yil davomida qabul qilinadi. O‘zingiz topshirmoqchi bo‘lgan kogortani tanlab, muddat tugashidan oldin ariza yuboring.",lateWinterLabel:"Qish oxiri kogortasi",lateWinterTitle:"Qish oxiri · yanvar–fevral",lateWinterCopy:"Yanvar–fevral kogortasiga ariza topshiring.",deadlineLabel:"Ariza topshirish muddati",lateWinterDeadline:"2027-yil 7-yanvar · Samarqand vaqti bilan 23:59 gacha",lateWinterButton:"Qish oxiri kogortasiga ariza →",springLabel:"Bahor kogortasi",springTitle:"Bahor kogortasi",springCopy:"Navbatdagi bahor kogortasiga ariza topshiring.",springDeadline:"2027-yil 10-fevral · Samarqand vaqti bilan 23:59 gacha",springButton:"Bahor kogortasiga ariza →",statusOpen:"Qabul ochiq",statusClosed:"Qabul yopiq",selectedLateWinter:"Qish oxiri · yanvar–fevral",selectedSpring:"Bahor kogortasi",selectedLateWinterDeadline:"Muddat: 2027-yil 7-yanvar · Samarqand vaqti bilan 23:59 gacha",selectedSpringDeadline:"Muddat: 2027-yil 10-fevral · Samarqand vaqti bilan 23:59 gacha",closedTitle:"Arizalar qabuli yakunlandi",closedLateWinter:"Qish oxiri kogortasiga ariza topshirish muddati 2027-yil 7-yanvarda tugadi.",closedSpring:"Bahor kogortasiga ariza topshirish muddati 2027-yil 10-fevralda tugadi.",springStillOpen:"Bahor kogortasiga arizalar 2027-yil 10-fevralgacha qabul qilinadi.",lateWinterStillOpen:"Qish oxiri kogortasiga arizalar 2027-yil 7-yanvargacha qabul qilinadi.",allCohorts:"Barcha kogortalarga arizalar",applyOtherSpring:"Bahor kogortasiga ariza →",applyOtherLateWinter:"Qish oxiri kogortasiga ariza →",setupTitle:"Bahor kogortasi uchun ariza formasi tayyorlanmoqda",setupCopy:"Bahor kogortasiga qabul ochiq. Forma havolasi tez orada qo‘shiladi.",fullscreenEnter:"To‘liq ekran",fullscreenExit:"To‘liq ekrandan chiqish",fullscreenUnavailable:"Bu brauzerda to‘liq ekran rejimi mavjud emas.",submitted:"Ariza yuborildi.",noScript:"Ariza formasini yuklash uchun JavaScript yoqilgan bo‘lishi kerak.",openOnTally:"Formani Tally’da ochish.",languageSwitch:"Tilni tanlash",brandHome:"O‘zbekiston Yoshlar soya kabineti — bosh sahifa",formLabel:"Kogorta uchun ariza formasi",title:"Kogortaga ariza | O‘zbekiston Yoshlar soya kabineti",description:"O‘zbekiston Yoshlar soya kabineti kogortasiga ariza topshiring. Arizalar yil davomida qabul qilinadi."}
+    };
+    const shell=document.getElementById('applicationShell');
+    const cohortChooser=document.getElementById('cohortChooser');
+    const applicationView=document.getElementById('applicationView');
+    const closedView=document.getElementById('closedView');
+    const setupView=document.getElementById('setupView');
+    const fullButton=document.getElementById('fullscreenButton');
+    const tallyFrame=document.getElementById('tallyForm');
+    const toast=document.getElementById('submissionToast');
+    const live=document.getElementById('appLive');
+    let activeLanguage='uz';
+    const COHORTS={"late-winter":{formId:"Qo0jAA",deadline:"2027-01-07",titleKey:"selectedLateWinter",deadlineKey:"selectedLateWinterDeadline"},spring:{formId:"",deadline:"2027-02-10",titleKey:"selectedSpring",deadlineKey:"selectedSpringDeadline"}};
+    let currentCohort=null;let tallyScriptStarted=false;
+    try{const queryLanguage=new URLSearchParams(location.search).get('lang');const savedLanguage=localStorage.getItem('ysc_lang');if(APP_TEXT[queryLanguage])activeLanguage=queryLanguage;else if(APP_TEXT[savedLanguage])activeLanguage=savedLanguage;}catch(error){}
+    function applyAppLanguage(language){
+      if(!APP_TEXT[language])return;activeLanguage=language;const text=APP_TEXT[language];document.documentElement.lang=language;document.title=text.title;document.querySelector('meta[name="description"]').content=text.description;
+      document.querySelectorAll('[data-app-i18n]').forEach(node=>{node.textContent=text[node.dataset.appI18n];});
+      document.querySelectorAll('[data-app-aria]').forEach(node=>node.setAttribute('aria-label',text[node.dataset.appAria]));
+      tallyFrame.title=text.title;
+      document.querySelectorAll('.lang-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===language)));
+      updateFullscreenControl();renderCohortRoute();try{localStorage.setItem('ysc_lang',language);}catch(error){}
+    }
+    function samarkandDateKey(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Samarkand',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const values={};parts.forEach(part=>values[part.type]=part.value);return values.year+'-'+values.month+'-'+values.day;}
+    function isCohortOpen(cohort){return samarkandDateKey()<=COHORTS[cohort].deadline;}
+    function loadTallyEmbed(){if(tallyScriptStarted||!COHORTS[currentCohort]?.formId)return;tallyScriptStarted=true;const script=document.createElement('script');script.async=true;script.src='https://tally.so/widgets/embed.js';document.head.appendChild(script);}
+    function renderCohortRoute(){
+      document.querySelectorAll('[data-cohort-state]').forEach(node=>{const cohort=node.dataset.cohortState;const open=isCohortOpen(cohort);const card=node.closest('.application-option');const link=card.querySelector('[data-cohort-link]');node.textContent=open?APP_TEXT[activeLanguage].statusOpen:APP_TEXT[activeLanguage].statusClosed;card.classList.toggle('closed',!open);link.setAttribute('aria-disabled',String(!open));if(open){link.href='apply.html?cohort='+encodeURIComponent(cohort);link.removeAttribute('tabindex');link.textContent=APP_TEXT[activeLanguage][cohort==='late-winter'?'lateWinterButton':'springButton'];}else{link.removeAttribute('href');link.setAttribute('tabindex','-1');link.textContent=APP_TEXT[activeLanguage].statusClosed;}});
+      const requested=new URLSearchParams(location.search).get('cohort');currentCohort=Object.prototype.hasOwnProperty.call(COHORTS,requested)?requested:null;
+      cohortChooser.hidden=Boolean(currentCohort);applicationView.hidden=true;closedView.hidden=true;setupView.hidden=true;fullButton.hidden=true;
+      if(!currentCohort)return;
+      if(!isCohortOpen(currentCohort)){tallyFrame.removeAttribute('src');tallyFrame.removeAttribute('data-tally-src');closedView.hidden=false;const text=APP_TEXT[activeLanguage];document.getElementById('closedCopy').textContent=text[currentCohort==='late-winter'?'closedLateWinter':'closedSpring'];const other=currentCohort==='late-winter'?'spring':'late-winter';const otherLink=document.getElementById('otherCohortLink');if(isCohortOpen(other)){otherLink.hidden=false;otherLink.href='apply.html?cohort='+other;otherLink.textContent=text[other==='spring'?'applyOtherSpring':'applyOtherLateWinter'];}else otherLink.hidden=true;return;}
+      if(!COHORTS[currentCohort].formId){setupView.hidden=false;return;}
+      applicationView.hidden=false;fullButton.hidden=false;const text=APP_TEXT[activeLanguage];document.getElementById('selectedCohortTitle').textContent=text[COHORTS[currentCohort].titleKey];document.getElementById('selectedCohortDeadline').textContent=text[COHORTS[currentCohort].deadlineKey];const id=COHORTS[currentCohort].formId;tallyFrame.dataset.tallySrc='https://tally.so/r/'+id+'?transparentBackground=1&cohort='+encodeURIComponent(currentCohort);tallyFrame.title=document.title;loadTallyEmbed();
+    }
+    function isFullscreen(){return document.fullscreenElement===shell||document.webkitFullscreenElement===shell;}
+    function updateFullscreenControl(){
+      const fullscreen=isFullscreen();const text=APP_TEXT[activeLanguage];
+      fullButton.setAttribute('aria-label',fullscreen?text.fullscreenExit:text.fullscreenEnter);fullButton.setAttribute('title',fullscreen?text.fullscreenExit:text.fullscreenEnter);fullButton.setAttribute('aria-expanded',String(fullscreen));
+      fullButton.querySelector('.fullscreen-label').textContent=fullscreen?text.fullscreenExit:text.fullscreenEnter;
+      fullButton.querySelector('.enter-icon').hidden=fullscreen;fullButton.querySelector('.exit-icon').hidden=!fullscreen;
+    }
+    fullButton.addEventListener('click',async()=>{
+      if(isFullscreen()){if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();return;}
+      try{if(shell.requestFullscreen)await shell.requestFullscreen();else if(shell.webkitRequestFullscreen)shell.webkitRequestFullscreen();else live.textContent=APP_TEXT[activeLanguage].fullscreenUnavailable;}catch(error){live.textContent=APP_TEXT[activeLanguage].fullscreenUnavailable;}
+    });
+    document.addEventListener('fullscreenchange',updateFullscreenControl);document.addEventListener('webkitfullscreenchange',updateFullscreenControl);
+    document.querySelectorAll('.lang-switch button').forEach(button=>button.addEventListener('click',()=>applyAppLanguage(button.dataset.lang)));
+
+    let hasSubmitted=false;let toastTimer;
+    function showSubmissionConfirmation(){
+      if(hasSubmitted)return;hasSubmitted=true;const message=APP_TEXT[activeLanguage].submitted;live.textContent=message;toast.querySelector('span').textContent=message;toast.hidden=false;requestAnimationFrame(()=>toast.classList.add('visible'));
+      clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.classList.remove('visible');setTimeout(()=>{toast.hidden=true;},220);},4200);burstConfetti();
+    }
+    window.addEventListener('message',event=>{if(event.origin!=='https://tally.so'||event.source!==tallyFrame.contentWindow||typeof event.data!=='string'||!event.data.includes('Tally.FormSubmitted'))return;try{const payload=JSON.parse(event.data).payload;if(payload?.formId==='Qo0jAA')showSubmissionConfirmation();}catch(error){}});
+    function burstConfetti(){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const canvas=document.getElementById('submitConfetti');const context=canvas.getContext('2d');if(!context)return;
+      const ratio=Math.min(window.devicePixelRatio||1,2);const width=window.innerWidth;const height=window.innerHeight;canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);context.setTransform(ratio,0,0,ratio,0,0);
+      const colors=['#f36c61','#173371','#85a8ea','#d9b65e','#80bb92'];
+      const pieces=Array.from({length:64},()=>({x:width*.5+(Math.random()-.5)*95,y:height*.48+(Math.random()-.5)*35,vx:(Math.random()-.5)*7,vy:-2-Math.random()*6,w:4+Math.random()*4,h:5+Math.random()*7,angle:Math.random()*6.28,spin:(Math.random()-.5)*.18,color:colors[Math.floor(Math.random()*colors.length)]}));
+      const started=performance.now();
+      function frame(now){context.clearRect(0,0,width,height);pieces.forEach(piece=>{piece.x+=piece.vx;piece.y+=piece.vy;piece.vy+=.13;piece.vx*=.994;piece.angle+=piece.spin;context.save();context.translate(piece.x,piece.y);context.rotate(piece.angle);context.fillStyle=piece.color;context.fillRect(-piece.w/2,-piece.h/2,piece.w,piece.h);context.restore();});if(now-started<1900)requestAnimationFrame(frame);else context.clearRect(0,0,width,height);}
+      requestAnimationFrame(frame);
+    }
+    applyAppLanguage(activeLanguage);window.setInterval(renderCohortRoute,60000);
+  </script>
 </body>
 </html>
